@@ -1,0 +1,20 @@
+[package]
+name = "libp2p-codecert-harness"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.89.0"
+license = "MIT"
+publish = false
+
+[dependencies]
+futures = "0.3.32"
+libp2p-core = { path = "../third_party/rust-libp2p/core" }
+libp2p-gossipsub = { path = "../third_party/rust-libp2p/protocols/gossipsub" }
+libp2p-identity = { version = "0.3.1", features = ["rand", "ed25519"] }
+libp2p-plaintext = { path = "../third_party/rust-libp2p/transports/plaintext" }
+libp2p-rendezvous = { path = "../third_party/rust-libp2p/protocols/rendezvous" }
+libp2p-swarm = { path = "../third_party/rust-libp2p/swarm", features = ["tokio"] }
+libp2p-yamux = { path = "../third_party/rust-libp2p/muxers/yamux" }
+multistream-select = { path = "../third_party/rust-libp2p/misc/multistream-select" }
+tokio = { version = "1.50.0", features = ["rt", "rt-multi-thread", "sync", "time", "macros"] }
+unsigned-varint = "0.8.0"

@@ -1,0 +1,27 @@
+--- a/protocols/gossipsub/src/backoff.rs
++++ b/protocols/gossipsub/src/backoff.rs
+@@ -158,10 +158,7 @@
+             let now = Instant::now();
+             s.retain(|(topic, peer)| {
+                 let keep = match Self::get_backoff_time_from_backoffs(backoffs, topic, peer) {
+-                    Some(backoff_time) => backoff_time
+-                        .checked_add(slack)
+-                        .map(|backoff| backoff > now)
+-                        .unwrap_or(false),
++                    Some(backoff_time) => backoff_time + slack > now,
+                     None => false,
+                 };
+                 if !keep {
+--- a/protocols/gossipsub/src/behaviour.rs
++++ b/protocols/gossipsub/src/behaviour.rs
+@@ -1751,9 +1751,7 @@
+         }
+         if always_update_backoff || peer_removed {
+             let time = match backoff {
+-                Some(backoff) => {
+-                    Duration::from_secs(std::cmp::min(backoff, MAX_REMOTE_PRUNE_BACKOFF_SECONDS))
+-                }
++                Some(backoff) => Duration::from_secs(backoff),
+                 None => self.config.prune_backoff(),
+             };
+             // is there a backoff specified by the peer? if so obey it.

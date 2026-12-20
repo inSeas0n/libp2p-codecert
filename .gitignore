@@ -1,0 +1,23 @@
+# Local read-only upstream pin (never committed)
+/third_party/
+
+# Lean / Lake build outputs
+lean/.lake/
+.lake/
+
+# Rust build outputs
+harness/target/
+target/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak

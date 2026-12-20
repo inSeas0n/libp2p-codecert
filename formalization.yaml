@@ -1,0 +1,196 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Libp2pCodeCert: Real-Code Formal Verification & Bug-Injection Disproof Suite for libp2p/rust-libp2p"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 Classical.choice, 0 Quot.sound,
+    0 native_decide, 0 bv_decide, 0 grind; axioms strictly <= {propext}) real-code formal
+    verification of deployed P2P networking and security invariants in `libp2p/rust-libp2p`
+    (pinned read-only at `master@7d4a2f52f199c4d4d4b7f75a5e08d85a61aac2a4`, 2026-12-18;
+    `libp2p-gossipsub v0.51.0` + `libp2p-rendezvous v0.19.0` + `libp2p-quic v0.15.0` /
+    `libp2p-tls v0.8.0`, MIT). Reuses the vendored bit-exact `ConstellationCoreSingle.lean`
+    shared proof canon (HEAD `08a1612`, strictly excluded from project-owned Tier-1 TCB
+    numerator and denominator) to prove 85 audited public theorems (`70` positive soundness,
+    boundary, and multi-step `TransSys`/`EpochMono` reachability theorems + `15`
+    `BugInjection/` disproofs and combined bundles; `56` curated headline theorems restated
+    and axiom-pinned in `lean/Challenge.lean`), paired with a `#![forbid(unsafe_code)]`,
+    zero-`aws-lc-sys` pure-Rust harness (`12/12` offline tests including `105,000/105,000`
+    Rust-vs-compiled-Lean differential parity with `0` mismatches and `W3` surrogate-to-anchor
+    correlation `1.0000 >= 0.85`), `12/12` failing negative controls (`lean/neg/`, incl.
+    `T2-HN1`), `9/9` isolated `TemporaryDirectory()` `cve-reintro` `PASS_BUG_CAUGHT` runs
+    (`8/9` directly against live upstream `libp2p-gossipsub` + `libp2p-rendezvous` and `1/9`
+    against the SHA-256-locked verbatim extracted `post_handshake_cert_expiry` kernel for
+    `L7`), an Anti-Goodhart Dual TCB of `1.2241%` (`58 / 4,738` project-owned LOC; `2.4628%`
+    over `2,355` project-owned Lean LOC; `4.1189%` including the 39-LOC `L7` Rust kernel),
+    and an offline defensive live audit confirming `0` unpatched vulnerabilities. Replayed
+    across 5 independent Lean 4 kernels (`lean-kernel-challenge`, `leanchecker-paranoid`,
+    `nanoda_bin`, `con-leche`, `con-ron`).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT"
+
+classification:
+  arxiv:
+    - "cs.CR"
+    - "cs.LO"
+    - "cs.NI"
+    - "cs.SE"
+  msc2020:
+    - "68V15"
+    - "68Q60"
+    - "68M14"
+    - "68M15"
+
+sources:
+  - title: "libp2p/rust-libp2p: The Rust Implementation of the libp2p networking stack (master@7d4a2f52f199c4d4d4b7f75a5e08d85a61aac2a4)"
+    authors:
+      - "rust-libp2p Contributors"
+    id: "https://github.com/libp2p/rust-libp2p/tree/7d4a2f52f199c4d4d4b7f75a5e08d85a61aac2a4"
+    type: "software"
+    location: "protocols/gossipsub/src/{behaviour.rs,backoff.rs,protocol.rs,config.rs}, protocols/rendezvous/src/server.rs, transports/quic/src/connection/{connecting.rs,incoming.rs}, transports/tls/src/certificate.rs"
+    relationship: "formalizes"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Read-only pinned upstream Rust libp2p core. All 9 security invariants S1-S9 hold on 7d4a2f52; offline defensive audit confirmed 0 unpatched remotely exploitable defects."
+  - title: "ConstellationCore: Pure-Init Lean 4.37.0 Shared Proof Canon (v1.0.0, commit 08a1612)"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25448873"
+    type: "software"
+    location: "dist/ConstellationCoreSingle.lean"
+    relationship: "other"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Bit-exact vendored shared proof canon providing TransSys reachability, EpochMono clock monotonicity, addNoOverflowU64_sound, and checkAll_sound; excluded from project-owned Tier-1 TCB denominator."
+
+related_formalizations:
+  - id: "https://github.com/inSeas0n/constellation-core"
+    relationship: "builds-on"
+    note: "Vendors bit-exact ConstellationCoreSingle.lean (HEAD 08a1612, 0 Classical.choice) for Protocol.TransSys, EpochMono, CryptoPrim.addNoOverflowU64_sound, and CertComb.checkAll_sound."
+  - id: "https://github.com/google-deepmind/code-verification"
+    relationship: "other"
+    note: "Methodological reference for the BugInjection/ and comparator/ non-vacuity verification pattern. Independent work; not affiliated with Google LLC or Google DeepMind."
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: "Structural alignment with Patrick Hayden's Palomar minimal-import Challenge.lean, formalization.yaml (v0.4), and comparator.json convention (arXiv:2611.21749)."
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: >-
+        Pure-Init Lean 4.37.0 Lake build (`lake_dir = "lean"`), `#guard_msgs` exact axiom pinning
+        (`<= {propext}`, `0` `Classical.choice`), `12/12` failing negative controls (incl. `T2-HN1`),
+        compiled Lean-to-Rust `105,000`-vector differential comparator (`0` mismatches), `9/9`
+        `BugInjection/` machine-checked disproofs, isolated TempDir pure-Rust `cve-reintro` harness
+        (`0` `aws-lc-sys`, `#![forbid(unsafe_code)]`), and `agy-verify` 5-kernel paranoid replay
+      cost:
+        hardware: "CPU-only Lean 4.37.0 + Rust cargo verification (0 B GPU)"
+  notes: >-
+    Research direction, specification architecture, and verification gates were directed and
+    reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4
+    Neon (XHigh); all Lean 4.37.0 proofs, BugInjection disproofs, negative controls, Rust parity
+    checks, and 5-kernel replays (`lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`,
+    `con-leche`, `con-ron`) were independently machine-checked. Independent research by Jordan D.
+    Endres; not affiliated with, endorsed by, sponsored by, or officially connected to Protocol
+    Labs, the rust-libp2p maintainers, Google LLC, Google DeepMind, Alphabet Inc., or Springer
+    Nature / Nature Portfolio.
+
+status:
+  scope: >-
+    Covers 22 positive Pure-Init Lean 4.37.0 modules under `lean/` (`Libp2pCodeCert/`,
+    `BugInjection/`, `Libp2pCodeCert.lean`, `Challenge.lean`, `VerifyAxioms.lean`,
+    `EmitDiffVectors.lean`; 74/74 Lake jobs, 0 `sorry`, 0 Mathlib, 0 `Classical.choice`,
+    0 `Quot.sound`, axioms strictly `<= {propext}`), 12 failing negative controls (`lean/neg/`),
+    9 unified Rust diffs (`patches/`), and a `#![forbid(unsafe_code)]` zero-`aws-lc-sys` Rust
+    harness (`harness/`). `lean/Challenge.lean` restates and axiom-pins 56 curated headline
+    theorems (41 positive soundness/reachability + 15 `BugInjection/` disproofs & bundles;
+    46 zero-axiom `[]`, 10 `[propext]`).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "cd lean && lake build && cd .. && agy-verify publish-audit --repos libp2p-codecert --check-staging-meta --paranoid --palomar-ready --pretty"
+  main_results:
+    - declaration: "Libp2pCodeCert.Proofs.s1_prune_unknown_topic_no_backoff_growth"
+      file: "lean/Libp2pCodeCert/GossipsubProofs.lean"
+      sorry_count: 0
+    - declaration: "Libp2pCodeCert.Proofs.s2_graft_unsubscribed_no_topic_or_mesh_insert"
+      file: "lean/Libp2pCodeCert/GossipsubProofs.lean"
+      sorry_count: 0
+    - declaration: "Libp2pCodeCert.Proofs.s3_heartbeat_backoff_no_instant_overflow"
+      file: "lean/Libp2pCodeCert/GossipsubProofs.lean"
+      sorry_count: 0
+    - declaration: "Libp2pCodeCert.Proofs.s4_prune_backoff_duration_bounded_no_panic"
+      file: "lean/Libp2pCodeCert/GossipsubProofs.lean"
+      sorry_count: 0
+    - declaration: "Libp2pCodeCert.Proofs.s8_explicit_peer_graft_rejected_with_prune_no_px"
+      file: "lean/Libp2pCodeCert/GossipsubProofs.lean"
+      sorry_count: 0
+    - declaration: "Libp2pCodeCert.Proofs.s9_rpc_control_cap_and_unsubscribed_no_cache"
+      file: "lean/Libp2pCodeCert/GossipsubProofs.lean"
+      sorry_count: 0
+    - declaration: "Libp2pCodeCert.Proofs.gossip_all_reachable_safe"
+      file: "lean/Libp2pCodeCert/GossipsubProofs.lean"
+      sorry_count: 0
+    - declaration: "Libp2pCodeCert.Proofs.s5_rendezvous_peer_and_total_reg_bounded"
+      file: "lean/Libp2pCodeCert/RendezvousProofs.lean"
+      sorry_count: 0
+    - declaration: "Libp2pCodeCert.Proofs.addRegistration_allows_renewal_at_peer_cap"
+      file: "lean/Libp2pCodeCert/RendezvousProofs.lean"
+      sorry_count: 0
+    - declaration: "Libp2pCodeCert.Proofs.s6_rendezvous_discover_cookie_cache_bounded"
+      file: "lean/Libp2pCodeCert/RendezvousProofs.lean"
+      sorry_count: 0
+    - declaration: "Libp2pCodeCert.Proofs.rendezvous_all_reachable_safe"
+      file: "lean/Libp2pCodeCert/RendezvousProofs.lean"
+      sorry_count: 0
+    - declaration: "Libp2pCodeCert.Proofs.s7_quic_post_handshake_cert_expiry_no_panic"
+      file: "lean/Libp2pCodeCert/QuicCertExpiryProofs.lean"
+      sorry_count: 0
+    - declaration: "Libp2pCodeCert.Proofs.quicConn_clock_never_rolls_back"
+      file: "lean/Libp2pCodeCert/QuicCertExpiryProofs.lean"
+      sorry_count: 0
+    - declaration: "Libp2pCodeCert.Proofs.quicConn_all_reachable_no_panic"
+      file: "lean/Libp2pCodeCert/QuicCertExpiryProofs.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.L1.disproof"
+      file: "lean/BugInjection/L1.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.L2.disproof"
+      file: "lean/BugInjection/L2.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.L3.disproof"
+      file: "lean/BugInjection/L3.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.L4.disproof"
+      file: "lean/BugInjection/L4.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.L5.disproof"
+      file: "lean/BugInjection/L5.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.L6.disproof"
+      file: "lean/BugInjection/L6.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.L7.disproof"
+      file: "lean/BugInjection/L7.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.M1.disproof"
+      file: "lean/BugInjection/M1.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.M2.disproof"
+      file: "lean/BugInjection/M2.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.All.all_ghsa_disproofs"
+      file: "lean/BugInjection/All.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.All.all_hardening_disproofs"
+      file: "lean/BugInjection/All.lean"
+      sorry_count: 0

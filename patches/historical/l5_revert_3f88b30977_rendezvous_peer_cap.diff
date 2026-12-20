@@ -1,0 +1,21 @@
+--- a/protocols/rendezvous/src/server.rs
++++ b/protocols/rendezvous/src/server.rs
+@@ -421,18 +421,8 @@
+         let namespace = new_registration.namespace;
+         let key = (peer, namespace.clone());
+ 
+-        // Renewing an existing registration replaces it, so it doesn't count against the limits.
+         if let Some(existing_id) = self.registrations_for_peer.get_by_left(&key).copied() {
+             self.remove_registration(&existing_id);
+-        } else if self
+-            .registrations_for_peer
+-            .left_values()
+-            .filter(|(p, _)| p == &peer)
+-            .count()
+-            >= self.config.max_registrations_per_peer
+-            || self.registrations_for_peer.len() >= self.config.max_registrations_total
+-        {
+-            return Err(ErrorCode::Unavailable);
+         }
+ 
+         let registration_id = RegistrationId::new();

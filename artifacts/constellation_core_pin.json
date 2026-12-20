@@ -1,0 +1,14 @@
+{
+  "schema_version": "constellation-core-pin-v1",
+  "source_repo": "https://github.com/inSeas0n/constellation-core",
+  "source_commit": "08a1612",
+  "source_version": "1.0.0",
+  "version_doi": "10.5281/zenodo.25448873",
+  "concept_doi": "10.5281/zenodo.25448872",
+  "vendored_path": "lean/Libp2pCodeCert/ConstellationCoreSingle.lean",
+  "license": "MIT",
+  "size_bytes": 103435,
+  "raw_lines": 1984,
+  "sha256": "b17074225f7f1801c95fa673a6e5383490ef1e4df7ee68d5443efc2cff6737d0",
+  "anti_goodhart_policy": "Excluded from project-owned Tier-1 TCB numerator and denominator; reported transparently as Stratum 5 in 5-strata full-repo accounting."
+}

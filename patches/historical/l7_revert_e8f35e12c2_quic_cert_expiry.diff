@@ -1,0 +1,22 @@
+--- a/third_party/rust-libp2p/transports/quic/src/connection/connecting.rs
++++ b/third_party/rust-libp2p/transports/quic/src/connection/connecting.rs
+@@ -73,7 +73,7 @@
+         .first()
+         .ok_or_else(|| transport_err("No certificate found"))?;
+     let p2p_cert = libp2p_tls::certificate::parse(end_entity)
+-        .map_err(|_| transport_err("Could not parse certificate"))?;
++        .expect("the certificate was validated during TLS handshake; qed");
+     Ok(p2p_cert.peer_id())
+ }
+ 
+--- a/harness/src/quic_cert_expiry_kernel.rs
++++ b/harness/src/quic_cert_expiry_kernel.rs
+@@ -44,6 +44,7 @@
+     if !w.has_cert {
+         return Err(QuicPeerError::NoCertificate);
+     }
+-    let p2p_cert_peer = parse_cert_at(w, t_finish).map_err(|_| QuicPeerError::ParseOrExpired)?;
++    let p2p_cert_peer = parse_cert_at(w, t_finish)
++        .expect("the certificate was validated during TLS handshake; qed");
+     Ok(p2p_cert_peer)
+ }

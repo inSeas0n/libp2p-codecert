@@ -1,0 +1,49 @@
+{
+  "title": "Libp2pCodeCert: Real-Code Formal Verification & Bug-Injection Disproof Suite for libp2p/rust-libp2p",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-20",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "description": "<p>Pure-<code>Init</code> Lean 4 (v4.37.0, 0 Mathlib, 0 <code>sorry</code>, 0 <code>Classical.choice</code>, axioms strictly <code>&lt;= {propext}</code>) real-code formal verification of deployed P2P networking security invariants in <code>libp2p/rust-libp2p</code> (pinned read-only at <code>master@7d4a2f52f199c4d4d4b7f75a5e08d85a61aac2a4</code>, 2026-12-18; <code>libp2p-gossipsub v0.51.0</code> + <code>libp2p-rendezvous v0.19.0</code> + <code>libp2p-quic v0.15.0</code> / <code>libp2p-tls v0.8.0</code>). Vendors bit-exact <code>ConstellationCoreSingle.lean</code> (HEAD <code>08a1612</code>, excluded from project-owned TCB numerator and denominator) to prove 85 audited public theorems (56 curated headline theorems in <code>lean/Challenge.lean</code>: 41 positive soundness/boundary/reachability theorems + 15 <code>BugInjection/</code> disproofs across all 7 real 2026 HIGH GHSAs <code>L1</code>–<code>L7</code> and 2 late-2026 fixes <code>M1</code>–<code>M2</code>), paired with 12/12 failing negative controls (incl. <code>T2-HN1</code>), a <code>#![forbid(unsafe_code)]</code> zero-<code>aws-lc-sys</code> pure-Rust harness (12/12 offline tests, 105,000/105,000 Rust-vs-compiled-Lean differential vectors with 0 mismatches, <code>W3</code> correlation 1.0000), 9/9 isolated <code>TemporaryDirectory()</code> <code>cve-reintro</code> <code>PASS_BUG_CAUGHT</code> runs (<code>live_repo_unchanged = true</code>), Anti-Goodhart Dual TCB of 1.2241% (58 / 4,738 project-owned LOC; 2.4628% over 2,355 project-owned Lean LOC; 4.1189% including the 39-LOC <code>L7</code> pure-Rust kernel; full 5-strata sum 6,376 LOC), an offline defensive live audit confirming 0 unpatched vulnerabilities, and 5/5 independent Lean 4 kernel replay (<code>lean-kernel-challenge</code>, <code>leanchecker-paranoid</code>, <code>nanoda_bin</code>, <code>con-leche</code>, <code>con-ron</code>).</p><p><strong>Attribution &amp; Non-Affiliation:</strong> Independent research by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon (XHigh); all formal proofs, disproofs, and Rust checks were independently machine-verified. Not affiliated with, endorsed by, sponsored by, or officially connected to Protocol Labs, the <code>rust-libp2p</code> maintainers, Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Licensed MIT.</p>",
+  "keywords": [
+    "libp2p",
+    "rust-libp2p",
+    "Gossipsub",
+    "Rendezvous",
+    "QUIC",
+    "Rust",
+    "Lean 4",
+    "formal verification",
+    "bug injection",
+    "Palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/libp2p-codecert",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/libp2p/rust-libp2p",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25448873",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

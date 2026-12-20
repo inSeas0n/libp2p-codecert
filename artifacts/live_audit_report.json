@@ -1,0 +1,105 @@
+{
+  "schema_version": "libp2p-codecert-live-audit-v1",
+  "audit_date": "2026-12-20",
+  "upstream_repo": "https://github.com/libp2p/rust-libp2p",
+  "upstream_commit": "7d4a2f52f199c4d4d4b7f75a5e08d85a61aac2a4",
+  "upstream_commit_date": "2026-12-18",
+  "audit_mode": "offline_read_only_snapshot",
+  "unpatched_live_vulns": 0,
+  "auto_embargo_latched": false,
+  "status": "CLEAR FOR MANUAL PUBLIC RELEASE",
+  "disclosure_channel_if_needed": "https://github.com/libp2p/rust-libp2p/security/advisories/new",
+  "verified_security_anchors": [
+    {
+      "id": "L1",
+      "advisory": "GHSA-vrx6-jcp8-vm7m",
+      "commit": "6c5a10b410",
+      "file": "protocols/gossipsub/src/behaviour.rs",
+      "status": "PATCHED_AND_VERIFIED"
+    },
+    {
+      "id": "L2",
+      "advisory": "CVE-2026-95859",
+      "commit": "7cacf1397e",
+      "file": "protocols/gossipsub/src/behaviour.rs",
+      "status": "PATCHED_AND_VERIFIED"
+    },
+    {
+      "id": "L3",
+      "advisory": "CVE-2026-34219",
+      "commit": "5d47d9d5ca",
+      "file": "protocols/gossipsub/src/backoff.rs",
+      "status": "PATCHED_AND_VERIFIED"
+    },
+    {
+      "id": "L4",
+      "advisory": "CVE-2026-33040",
+      "commit": "a7d59cbf91",
+      "file": "protocols/gossipsub/src/backoff.rs",
+      "status": "PATCHED_AND_VERIFIED"
+    },
+    {
+      "id": "L5",
+      "advisory": "CVE-2026-35405",
+      "commit": "3f88b30977",
+      "file": "protocols/rendezvous/src/server.rs",
+      "status": "PATCHED_AND_VERIFIED"
+    },
+    {
+      "id": "L6",
+      "advisory": "CVE-2026-35457",
+      "commit": "3f88b30977",
+      "file": "protocols/rendezvous/src/server.rs",
+      "status": "PATCHED_AND_VERIFIED"
+    },
+    {
+      "id": "L7",
+      "advisory": "CVE-2026-61544",
+      "commit": "e8f35e12c2",
+      "file": "transports/quic/src/connection/connecting.rs",
+      "status": "PATCHED_AND_VERIFIED"
+    },
+    {
+      "id": "M1",
+      "advisory": "PR-6840",
+      "commit": "9f87b6c305",
+      "file": "protocols/gossipsub/src/behaviour.rs",
+      "status": "PATCHED_AND_VERIFIED"
+    },
+    {
+      "id": "M2",
+      "advisory": "PR-6765+PR-6711",
+      "commit": "07a11fb4d5+7a9dac35d1",
+      "file": "protocols/gossipsub/src/protocol.rs",
+      "status": "PATCHED_AND_VERIFIED"
+    }
+  ],
+  "non_exploitable_hardening_observations": [
+    {
+      "location": "protocols/gossipsub/src/backoff.rs:55",
+      "classification": "local_config_validation_note",
+      "remotely_exploitable": false,
+      "summary": "ConfigBuilder::build() validates unsubscribe_backoff > 0 but does not reject heartbeat_interval == Duration::ZERO (default 1s; local config only, not remotely triggerable)."
+    },
+    {
+      "location": "protocols/gossipsub/src/extensions/partial_messages.rs:317",
+      "classification": "opt_in_feature_defense_in_depth",
+      "remotely_exploitable": false,
+      "summary": "Under opt-in Cargo feature `partial-messages` (disabled by default), peer_subscription.partial_messages relies on 5-heartbeat TTL eviction and disconnect cleanup without an explicit per-peer group_id cap within a 5-heartbeat window."
+    },
+    {
+      "location": "transports/tls/src/upgrade.rs:150",
+      "classification": "invariant_assert_defense_in_depth",
+      "remotely_exploitable": false,
+      "summary": "extract_single_certificate panics if peer_certificates() length != 1; unreachable under current rustls + Libp2pCertificateVerifier invariants (mandatory client auth and intermediates.is_empty()), though returning ParseError would match quic connecting.rs."
+    }
+  ],
+  "differential_parity": {
+    "total_vectors": 105000,
+    "gossipsub_vectors": 45000,
+    "rendezvous_vectors": 35000,
+    "quic_cert_vectors": 25000,
+    "mismatches": 0,
+    "w3_surrogate_anchor_correlation": 1.0
+  }
+}

@@ -1,0 +1,27 @@
+--- a/protocols/gossipsub/src/backoff.rs
++++ b/protocols/gossipsub/src/backoff.rs
+@@ -75,10 +75,7 @@
+     /// Updates the backoff for a peer (if there is already a more restrictive backoff then this
+     /// call doesn't change anything).
+     pub(crate) fn update_backoff(&mut self, topic: &TopicHash, peer: &PeerId, time: Duration) {
+-        let Some(instant) = Instant::now().checked_add(time) else {
+-            tracing::warn!("ignoring oversized prune backoff");
+-            return;
+-        };
++        let instant = Instant::now() + time;
+         let insert_into_backoffs_by_heartbeat =
+             |heartbeat_index: HeartbeatIndex,
+              backoffs_by_heartbeat: &mut Vec<HashSet<_>>,
+--- a/protocols/gossipsub/src/behaviour.rs
++++ b/protocols/gossipsub/src/behaviour.rs
+@@ -1751,9 +1751,7 @@
+         }
+         if always_update_backoff || peer_removed {
+             let time = match backoff {
+-                Some(backoff) => {
+-                    Duration::from_secs(std::cmp::min(backoff, MAX_REMOTE_PRUNE_BACKOFF_SECONDS))
+-                }
++                Some(backoff) => Duration::from_secs(backoff),
+                 None => self.config.prune_backoff(),
+             };
+             // is there a backoff specified by the peer? if so obey it.

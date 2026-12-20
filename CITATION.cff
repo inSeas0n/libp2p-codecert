@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use Libp2pCodeCert or its BugInjection disproof suite, please cite it as below."
+title: "Libp2pCodeCert: Real-Code Formal Verification & Bug-Injection Disproof Suite for libp2p/rust-libp2p"
+version: "1.0.0"
+date-released: "2026-12-20"
+license: "MIT"
+url: "https://jordanendres.com"
+repository-code: "https://github.com/inSeas0n/libp2p-codecert"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - "libp2p"
+  - "rust-libp2p"
+  - "Gossipsub"
+  - "Rendezvous"
+  - "QUIC"
+  - "Rust"
+  - "Lean 4"
+  - "formal verification"
+  - "bug injection"
+  - "Palomar"
+abstract: >-
+  Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 Classical.choice, axioms <= {propext})
+  real-code formal verification of libp2p/rust-libp2p (master@7d4a2f52f199c4d4d4b7f75a5e08d85a61aac2a4,
+  2026-12-18; libp2p-gossipsub v0.51.0 + libp2p-rendezvous v0.19.0 + libp2p-quic v0.15.0 /
+  libp2p-tls v0.8.0) featuring 85 audited public theorems (56 curated headline theorems in
+  lean/Challenge.lean: 41 positive soundness/reachability theorems + 15 BugInjection disproofs
+  across all 7 real 2026 HIGH GHSAs L1-L7 and late-2026 fixes M1-M2), 12 failing negative
+  controls (incl. T2-HN1), 105,000/105,000 Rust-vs-compiled-Lean differential vectors with
+  0 mismatches via a #![forbid(unsafe_code)] zero-aws-lc-sys Rust harness, isolated 9/9
+  TempDir CVE-reintroduction PASS_BUG_CAUGHT verification (W3 correlation 1.0000 >= 0.85),
+  Anti-Goodhart Dual TCB of 1.2241% (58 / 4,738 project-owned LOC excluding vendored
+  ConstellationCoreSingle.lean), an offline defensive live audit confirming 0 unpatched
+  vulnerabilities, and 5/5-kernel Palomar paranoid replay. Independent research by Jordan D.
+  Endres with AI assistance from Gemini 4 Neon (XHigh); not affiliated with Protocol Labs,
+  rust-libp2p, Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.

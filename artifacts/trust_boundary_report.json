@@ -1,0 +1,344 @@
+{
+  "schema_version": "libp2p-codecert-trust-boundary-v1",
+  "verdict": "PASS_TRUST_BOUNDARY",
+  "ok": true,
+  "violations": [],
+  "max_unverified_ratio": 0.05,
+  "beta_audit": 0.012241,
+  "beta_audit_percent": 1.2241,
+  "tier1_over_project_lean_percent": 2.4628,
+  "dual_tcb_with_l7_over_project_lean_percent": 4.1189,
+  "combined_tier1_tier2_ratio": 0.092444,
+  "combined_tier1_tier2_percent": 9.2444,
+  "counts": {
+    "total_code_loc": 4738,
+    "project_owned_code_loc": 4738,
+    "project_owned_lean_loc": 2355,
+    "verified_lean_loc": 2297,
+    "disjoint_proof_lean_loc": 1917,
+    "safe_host_loc": 2383,
+    "safe_rust_loc": 1335,
+    "safe_python_loc": 1048,
+    "l7_rust_kernel_loc": 39,
+    "boundary_loc": 58,
+    "tier1_security_spec_loc": 58,
+    "rust_unsafe_loc": 0,
+    "lean_forbidden_loc": 0,
+    "c_ffi_loc": 0,
+    "tier2_model_loc": 380,
+    "combined_tier1_tier2_loc": 438,
+    "stratum5_vendored_canon_loc": 1638,
+    "full_5_strata_repo_loc": 6376,
+    "files_scanned": 29,
+    "total_files_incl_vendor": 30
+  },
+  "packet_utf8_bytes": 2358,
+  "packet_max_bytes": 8192,
+  "boundary_items": [
+    {
+      "file": "lean/Libp2pCodeCert/SecuritySpec.lean",
+      "line": 24,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def S1_PruneUnknownTopicNoBackoffGrowth"
+    },
+    {
+      "file": "lean/Libp2pCodeCert/SecuritySpec.lean",
+      "line": 32,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def S2_GraftUnsubscribedNoTopicOrMeshInsert"
+    },
+    {
+      "file": "lean/Libp2pCodeCert/SecuritySpec.lean",
+      "line": 41,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def S3_HeartbeatBackoffNoInstantOverflow"
+    },
+    {
+      "file": "lean/Libp2pCodeCert/SecuritySpec.lean",
+      "line": 46,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def S4_PruneBackoffDurationBoundedNoPanic"
+    },
+    {
+      "file": "lean/Libp2pCodeCert/SecuritySpec.lean",
+      "line": 53,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def S5_RendezvousPeerAndTotalRegBounded"
+    },
+    {
+      "file": "lean/Libp2pCodeCert/SecuritySpec.lean",
+      "line": 62,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def S6_RendezvousDiscoverCookieCacheBounded"
+    },
+    {
+      "file": "lean/Libp2pCodeCert/SecuritySpec.lean",
+      "line": 67,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def S7_QuicPostHandshakeCertExpiryNoPanic"
+    },
+    {
+      "file": "lean/Libp2pCodeCert/SecuritySpec.lean",
+      "line": 74,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def S8_ExplicitPeerGraftRejectedWithPruneNoPx"
+    },
+    {
+      "file": "lean/Libp2pCodeCert/SecuritySpec.lean",
+      "line": 83,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def S9_RpcControlCapAndUnsubscribedNoCache"
+    }
+  ],
+  "per_file": [
+    {
+      "file": "harness/src/lib.rs",
+      "language": "rust",
+      "stratum": "safe_host_rust",
+      "code_loc": 3,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "harness/src/quic_cert_expiry_kernel.rs",
+      "language": "rust",
+      "stratum": "safe_host_rust",
+      "code_loc": 39,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "harness/src/raw_gossipsub_peer.rs",
+      "language": "rust",
+      "stratum": "safe_host_rust",
+      "code_loc": 433,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "harness/tests/bug_injection_witnesses.rs",
+      "language": "rust",
+      "stratum": "safe_host_rust",
+      "code_loc": 500,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "harness/tests/differential_parity.rs",
+      "language": "rust",
+      "stratum": "safe_host_rust",
+      "code_loc": 302,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "harness/tests/live_parity_audit.rs",
+      "language": "rust",
+      "stratum": "safe_host_rust",
+      "code_loc": 58,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "lean/Challenge.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 356,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "lean/EmitDiffVectors.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 181,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "lean/Libp2pCodeCert.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 9,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "lean/VerifyAxioms.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 171,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "lean/BugInjection/All.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 40,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "lean/BugInjection/L1.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 32,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "lean/BugInjection/L2.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 47,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "lean/BugInjection/L3.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 25,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "lean/BugInjection/L4.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 30,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "lean/BugInjection/L5.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 33,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "lean/BugInjection/L6.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 23,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "lean/BugInjection/L7.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 32,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "lean/BugInjection/M1.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 27,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "lean/BugInjection/M2.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 45,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "lean/Libp2pCodeCert/ConstellationCoreSingle.lean",
+      "language": "lean",
+      "stratum": "stratum5_vendored_canon",
+      "code_loc": 1638,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "lean/Libp2pCodeCert/GossipsubProofs.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 474,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "lean/Libp2pCodeCert/GossipsubSpec.lean",
+      "language": "lean",
+      "stratum": "tier2_manual_model",
+      "code_loc": 183,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "lean/Libp2pCodeCert/QuicCertExpiryProofs.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 113,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "lean/Libp2pCodeCert/QuicCertExpirySpec.lean",
+      "language": "lean",
+      "stratum": "tier2_manual_model",
+      "code_loc": 75,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "lean/Libp2pCodeCert/RendezvousProofs.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 279,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "lean/Libp2pCodeCert/RendezvousSpec.lean",
+      "language": "lean",
+      "stratum": "tier2_manual_model",
+      "code_loc": 122,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "lean/Libp2pCodeCert/SecuritySpec.lean",
+      "language": "lean",
+      "stratum": "tier1_security_spec",
+      "code_loc": 58,
+      "boundary_loc": 58,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "scripts/trust_audit.py",
+      "language": "python",
+      "stratum": "safe_host_python",
+      "code_loc": 743,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    },
+    {
+      "file": "tests/test_libp2p_codecert.py",
+      "language": "python",
+      "stratum": "safe_host_python",
+      "code_loc": 305,
+      "boundary_loc": 0,
+      "forbidden_loc": 0
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+--- a/protocols/gossipsub/src/behaviour.rs
++++ b/protocols/gossipsub/src/behaviour.rs
+@@ -1522,11 +1522,13 @@
+ 
+         let mut do_px = self.config.do_px();
+ 
+-        let Some(connected_peer) = self.connected_peers.get(peer_id) else {
++        let Some(connected_peer) = self.connected_peers.get_mut(peer_id) else {
+             tracing::error!(peer_id = %peer_id, "Peer non-existent when handling graft");
+             return;
+         };
+-        // Needs to be here to comply with the borrow checker.
++        for topic in &topics {
++            connected_peer.topics.insert(topic.clone());
++        }
+         let is_outbound = connected_peer.outbound;
+ 
+         // we don't GRAFT to/from explicit peers; complain loudly if this happens
+@@ -1631,13 +1633,7 @@
+                 continue;
+             }
+ 
+-            // Discard the GRAFT if the user hasn't subscribed to the topic.
+-            if !connected_peer.topics.contains(&topic_hash) {
+-                do_px = false;
+-                tracing::debug!(peer=%peer_id, topic=%topic_hash,
+-                            "GRAFT: dropping unsubscribed topic from peer");
+-                continue;
+-            }
++            // L2 mutant: unsubscribed topic check removed.
+ 
+             // check mesh upper bound and only allow graft if the upper bound is not reached
+             // or if it is an outbound peer

@@ -1,0 +1,165 @@
+{
+  "schema": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": ".",
+  "total_cases": 9,
+  "passed_cases": 9,
+  "failed_cases": 0,
+  "live_repo_unchanged": true,
+  "cases": [
+    {
+      "case_id": "L1",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 23.816,
+      "matched_tokens": [
+        "WITNESS_L1_GOSSIPSUB_PRUNE_UNKNOWN_TOPIC_BACKOFF"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_L1_GOSSIPSUB_PRUNE_UNKNOWN_TOPIC_BACKOFF']",
+      "stdout_tail": "ead 'test_witness_l1_gossipsub_prune_unknown_topic_backoff' (52076) panicked at tests\\bug_injection_witnesses.rs:52:13:\nWITNESS_L1_GOSSIPSUB_PRUNE_UNKNOWN_TOPIC_BACKOFF: unknown-topic PRUNE polluted backoffs and blocked clean GRAFT\n\n\nfailures:\n    test_witness_l1_gossipsub_prune_unknown_topic_backoff\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.66s",
+      "stderr_tail": "jeynardn\\case_0\\libp2p-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 21.96s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>\\cargo_target\\debug\\build\\libp2p-codecert-harness/1d8370137b69c88e\\out\\bug_injection_witnesses-1d8370137b69c88e.exe)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    },
+    {
+      "case_id": "L2",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 11.657,
+      "matched_tokens": [
+        "WITNESS_L2_GOSSIPSUB_GRAFT_UNSUBSCRIBED"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_L2_GOSSIPSUB_GRAFT_UNSUBSCRIBED']",
+      "stdout_tail": "t variable to display a backtrace\n\nthread 'test_witness_l2_gossipsub_graft_unsubscribed' (46012) panicked at tests\\bug_injection_witnesses.rs:52:13:\nWITNESS_L2_GOSSIPSUB_GRAFT_UNSUBSCRIBED: unsubscribed GRAFT mutated mesh=true peer_topics=1\n\n\nfailures:\n    test_witness_l2_gossipsub_graft_unsubscribed\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.44s",
+      "stderr_tail": "_jeynardn\\case_1\\libp2p-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.93s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>\\cargo_target\\debug\\build\\libp2p-codecert-harness/d8da6509c5e6543d\\out\\bug_injection_witnesses-d8da6509c5e6543d.exe)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    },
+    {
+      "case_id": "L3",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 11.294,
+      "matched_tokens": [
+        "WITNESS_L3_GOSSIPSUB_HEARTBEAT_INSTANT_OVERFLOW"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_L3_GOSSIPSUB_HEARTBEAT_INSTANT_OVERFLOW']",
+      "stdout_tail": "display a backtrace\n\nthread 'test_witness_l3_gossipsub_heartbeat_instant_overflow' (3116) panicked at tests\\bug_injection_witnesses.rs:54:13:\nWITNESS_L3_GOSSIPSUB_HEARTBEAT_INSTANT_OVERFLOW: inner panic: attempt to add with overflow\n\n\nfailures:\n    test_witness_l3_gossipsub_heartbeat_instant_overflow\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.28s",
+      "stderr_tail": "bp2p-gossipsub` (lib) generated 1 warning\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.87s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>\\cargo_target\\debug\\build\\libp2p-codecert-harness/c5819391a7b474e5\\out\\bug_injection_witnesses-c5819391a7b474e5.exe)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    },
+    {
+      "case_id": "L4",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 10.617,
+      "matched_tokens": [
+        "WITNESS_L4_GOSSIPSUB_PRUNE_BACKOFF_DURATION_OVERFLOW"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_L4_GOSSIPSUB_PRUNE_BACKOFF_DURATION_OVERFLOW']",
+      "stdout_tail": "'test_witness_l4_gossipsub_prune_backoff_duration_overflow' (27236) panicked at tests\\bug_injection_witnesses.rs:54:13:\nWITNESS_L4_GOSSIPSUB_PRUNE_BACKOFF_DURATION_OVERFLOW: inner panic: overflow when adding duration to instant\n\n\nfailures:\n    test_witness_l4_gossipsub_prune_backoff_duration_overflow\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.28s",
+      "stderr_tail": "bp2p-gossipsub` (lib) generated 1 warning\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.31s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>\\cargo_target\\debug\\build\\libp2p-codecert-harness/d72112fb02057442\\out\\bug_injection_witnesses-d72112fb02057442.exe)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    },
+    {
+      "case_id": "L5",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 11.517,
+      "matched_tokens": [
+        "WITNESS_L5_RENDEZVOUS_UNBOUNDED_PEER_REG"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_L5_RENDEZVOUS_UNBOUNDED_PEER_REG']",
+      "stdout_tail": "ed_peer_reg' (32576) panicked at tests\\bug_injection_witnesses.rs:52:13:\nassertion `left == right` failed: WITNESS_L5_RENDEZVOUS_UNBOUNDED_PEER_REG: 3rd namespace bypassed max_registrations_per_peer=2\n  left: None\n right: Some(Unavailable)\n\n\nfailures:\n    test_witness_l5_rendezvous_unbounded_peer_reg\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.09s",
+      "stderr_tail": "jeynardn\\case_4\\libp2p-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.18s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>\\cargo_target\\debug\\build\\libp2p-codecert-harness/d39fe557c99b2b69\\out\\bug_injection_witnesses-d39fe557c99b2b69.exe)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    },
+    {
+      "case_id": "L6",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 18.073,
+      "matched_tokens": [
+        "WITNESS_L6_RENDEZVOUS_UNBOUNDED_COOKIES"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_L6_RENDEZVOUS_UNBOUNDED_COOKIES']",
+      "stdout_tail": "ss_l6_rendezvous_unbounded_cookies' (20616) panicked at tests\\bug_injection_witnesses.rs:52:13:\nassertion `left == right` failed: WITNESS_L6_RENDEZVOUS_UNBOUNDED_COOKIES: cookie1 was NOT evicted past max_stored_cookies=2\n  left: 0\n right: 1\n\n\nfailures:\n    test_witness_l6_rendezvous_unbounded_cookies\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.08s",
+      "stderr_tail": "jeynardn\\case_5\\libp2p-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.64s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>\\cargo_target\\debug\\build\\libp2p-codecert-harness/c21b9ff9b33be24a\\out\\bug_injection_witnesses-c21b9ff9b33be24a.exe)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    },
+    {
+      "case_id": "L7",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 16.789,
+      "matched_tokens": [
+        "WITNESS_L7_QUIC_POST_HANDSHAKE_CERT_EXPIRY_PANIC"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_L7_QUIC_POST_HANDSHAKE_CERT_EXPIRY_PANIC']",
+      "stdout_tail": "ic_post_handshake_cert_expiry_panic' (47268) panicked at tests\\bug_injection_witnesses.rs:54:13:\nWITNESS_L7_QUIC_POST_HANDSHAKE_CERT_EXPIRY_PANIC: inner panic: the certificate was validated during TLS handshake; qed: ParseOrExpired\n\n\nfailures:\n    test_witness_l7_quic_post_handshake_cert_expiry_panic\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s",
+      "stderr_tail": "jeynardn\\case_6\\libp2p-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.72s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>\\cargo_target\\debug\\build\\libp2p-codecert-harness/689e9ac4f6abe734\\out\\bug_injection_witnesses-689e9ac4f6abe734.exe)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    },
+    {
+      "case_id": "M1",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 14.357,
+      "matched_tokens": [
+        "WITNESS_M1_GOSSIPSUB_EXPLICIT_PEER_NO_PRUNE"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_M1_GOSSIPSUB_EXPLICIT_PEER_NO_PRUNE']",
+      "stdout_tail": " environment variable to display a backtrace\n\nthread 'test_witness_m1_gossipsub_explicit_peer_no_prune' (19128) panicked at tests\\bug_injection_witnesses.rs:52:13:\nWITNESS_M1_GOSSIPSUB_EXPLICIT_PEER_NO_PRUNE: in_mesh=false prunes=0 px=0\n\n\nfailures:\n    test_witness_m1_gossipsub_explicit_peer_no_prune\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.54s",
+      "stderr_tail": "jeynardn\\case_7\\libp2p-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.49s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>\\cargo_target\\debug\\build\\libp2p-codecert-harness/293b074314e38c02\\out\\bug_injection_witnesses-293b074314e38c02.exe)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    },
+    {
+      "case_id": "M2",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 12.382,
+      "matched_tokens": [
+        "WITNESS_M2_GOSSIPSUB_RPC_CAP_AND_UNSUB_CACHE"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_M2_GOSSIPSUB_RPC_CAP_AND_UNSUB_CACHE']",
+      "stdout_tail": "a backtrace\n\nthread 'test_witness_m2_gossipsub_rpc_cap_and_unsub_cache' (46004) panicked at tests\\bug_injection_witnesses.rs:52:13:\nWITNESS_M2_GOSSIPSUB_RPC_CAP_AND_UNSUB_CACHE: expected <= 2 grafted under max_control_messages=2, got 5\n\n\nfailures:\n    test_witness_m2_gossipsub_rpc_cap_and_unsub_cache\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.56s",
+      "stderr_tail": "jeynardn\\case_8\\libp2p-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.60s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>\\cargo_target\\debug\\build\\libp2p-codecert-harness/e65f2caa23a0cc2e\\out\\bug_injection_witnesses-e65f2caa23a0cc2e.exe)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    }
+  ],
+  "generated_utc": "2026-12-20T12:23:56Z",
+  "gpu_vram_mib": 0,
+  "read_only": true,
+  "receipt_written": false,
+  "receipt_path": null,
+  "write_blocked_reason": null,
+  "w3_surrogate_anchor_correlation": 1.0,
+  "w3_correlation_floor": 0.85
+}

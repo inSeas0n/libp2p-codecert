@@ -1,0 +1,80 @@
+{
+  "schema_version": "libp2p-codecert-upstream-pin-v1",
+  "upstream_repo": "https://github.com/libp2p/rust-libp2p",
+  "upstream_commit": "7d4a2f52f199c4d4d4b7f75a5e08d85a61aac2a4",
+  "upstream_commit_date": "2026-12-18",
+  "upstream_crates": {
+    "libp2p-gossipsub": "0.51.0",
+    "libp2p-rendezvous": "0.19.0",
+    "libp2p-quic": "0.15.0",
+    "libp2p-tls": "0.8.0"
+  },
+  "rust_version": "1.89.0",
+  "edition": "2024",
+  "license": "MIT",
+  "security_policy_url": "https://github.com/libp2p/rust-libp2p/security/advisories/new",
+  "rejected_tag_v0_57_1_commit": "2fed78f074",
+  "rejected_tag_reason": "Tag v0.57.1 (2026-10-15) predates the 2026-10-20 HIGH GHSA-vrx6-jcp8-vm7m fix (6c5a10b410).",
+  "pinned_files": {
+    "Cargo.toml": {
+      "sha256": "ffc8859d12668ea385ac3f7685a7afef6610157e3ef575b1ca3327715304c24d",
+      "size_bytes": 7486
+    },
+    "protocols/gossipsub/Cargo.toml": {
+      "sha256": "2cd13ccb2461f8fafabfbc22815d73f6482221973fd73511c360393b0b0726cf",
+      "size_bytes": 1873
+    },
+    "protocols/gossipsub/src/behaviour.rs": {
+      "sha256": "0617135056ef5a364b3a67d591455b31685acaf369c80432bf8db3df47c0f76a",
+      "size_bytes": 159316
+    },
+    "protocols/gossipsub/src/backoff.rs": {
+      "sha256": "d733b0a8de35d9d7dbd0c76cd64b5b39a0ba550ddeed8c1c8036fc2af3b53c5d",
+      "size_bytes": 7747
+    },
+    "protocols/gossipsub/src/protocol.rs": {
+      "sha256": "8a0e29a4138ecefdef0a9f8a809aca40c7194877807f75374e6b6ac63caeb977",
+      "size_bytes": 46183
+    },
+    "protocols/gossipsub/src/config.rs": {
+      "sha256": "bcbff1a90b25ed609616ba4aaa1ac7678705a0c8e5c32ab7dec2a4a5d6a836cb",
+      "size_bytes": 57953
+    },
+    "protocols/gossipsub/src/extensions/partial_messages.rs": {
+      "sha256": "06a378f6c8fa7d98b77820646e0205e1c908558304f90811f165d266976923d5",
+      "size_bytes": 33758
+    },
+    "protocols/rendezvous/Cargo.toml": {
+      "sha256": "a2a285529384dabc349565ed4acb081cb505bfcbea6e82c3d262cff4a9000fb1",
+      "size_bytes": 1500
+    },
+    "protocols/rendezvous/src/server.rs": {
+      "sha256": "e8c4f320f7577611558b2fb200d768a9e608342a220eb8b01c3cc51a4c05d531",
+      "size_bytes": 31480
+    },
+    "protocols/rendezvous/src/codec.rs": {
+      "sha256": "54c7cd4267f13de65d2ef3b1f5b97623fa3ce1f9892e342908bffed4ff48bf57",
+      "size_bytes": 23513
+    },
+    "transports/quic/src/connection/connecting.rs": {
+      "sha256": "5728dcb1a0afb6a25196216e4f2d17ffe77718a449ffc06390488068f6205e2a",
+      "size_bytes": 3648
+    },
+    "transports/quic/src/connection/incoming.rs": {
+      "sha256": "b810c565d1d52253259cccf1fd02be9ffccad6c531961bebb9721def74f26c5f",
+      "size_bytes": 4008
+    },
+    "transports/tls/src/certificate.rs": {
+      "sha256": "baf80bc9f5bfafff84edc7eb42689b225753c43827fe8e82414a35f075d9a993",
+      "size_bytes": 29345
+    },
+    "transports/tls/src/verifier.rs": {
+      "sha256": "f939ceeee5f384f207db1b4621a30c766b4090f1f13bae628bd363cb6795301d",
+      "size_bytes": 9892
+    },
+    "transports/tls/src/upgrade.rs": {
+      "sha256": "eb67051403b2022ca23a4274e97f914692b06dd8c50c4bba6108e51bba11e8e3",
+      "size_bytes": 5848
+    }
+  }
+}

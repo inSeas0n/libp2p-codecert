@@ -1,0 +1,32 @@
+--- a/protocols/gossipsub/src/protocol.rs
++++ b/protocols/gossipsub/src/protocol.rs
+@@ -628,15 +628,7 @@
+             .collect();
+         control_msgs.extend(iwant_msgs);
+ 
+-        let mut graft = control.graft;
+-        if graft.len() > self.max_control_messages {
+-            tracing::debug!(
+-                received = graft.len(),
+-                kept = self.max_control_messages,
+-                "received too many GRAFT messages; truncating"
+-            );
+-            graft.truncate(self.max_control_messages);
+-        }
++        let graft = control.graft;
+         let graft_msgs: Vec<ControlAction> = graft
+             .into_iter()
+             .map(|graft| {
+--- a/protocols/gossipsub/src/behaviour.rs
++++ b/protocols/gossipsub/src/behaviour.rs
+@@ -1995,9 +1995,7 @@
+         // penalized if this message is invalid. We don't add it to the duplicate cache and
+         // instead continually penalize peers that repeatedly send this message. Messages for
+         // topics we are not subscribed to are not cached or scored either.
+-        if !self.message_is_valid(&msg_id, &mut raw_message, propagation_source)
+-            || !self.mesh.contains_key(&message.topic)
+-        {
++        if !self.message_is_valid(&msg_id, &mut raw_message, propagation_source) {
+             return;
+         }
+ 

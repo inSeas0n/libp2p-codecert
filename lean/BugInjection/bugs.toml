@@ -1,0 +1,111 @@
+schema_version = "libp2p-codecert-bugs-v1"
+upstream_repo = "https://github.com/libp2p/rust-libp2p"
+upstream_commit = "7d4a2f52f199c4d4d4b7f75a5e08d85a61aac2a4"
+
+[[bug]]
+id = "L1"
+category = "Historical"
+advisory_id = "GHSA-vrx6-jcp8-vm7m"
+fix_commit = "6c5a10b410"
+target_files = ["protocols/gossipsub/src/behaviour.rs"]
+lean_file = "lean/BugInjection/L1.lean"
+lean_disproof_theorem = "BugInjection.L1.disproof"
+patch = "patches/historical/l1_revert_6c5a10b410_prune_unknown_topic.diff"
+witness_token = "WITNESS_L1_GOSSIPSUB_PRUNE_UNKNOWN_TOPIC_BACKOFF"
+reintro_mode = "live_upstream_tempdir"
+
+[[bug]]
+id = "L2"
+category = "Historical"
+advisory_id = "CVE-2026-95859"
+fix_commit = "7cacf1397e"
+target_files = ["protocols/gossipsub/src/behaviour.rs"]
+lean_file = "lean/BugInjection/L2.lean"
+lean_disproof_theorem = "BugInjection.L2.disproof"
+patch = "patches/historical/l2_revert_7cacf1397e_graft_unsubscribed.diff"
+witness_token = "WITNESS_L2_GOSSIPSUB_GRAFT_UNSUBSCRIBED"
+reintro_mode = "live_upstream_tempdir"
+
+[[bug]]
+id = "L3"
+category = "Historical"
+advisory_id = "CVE-2026-34219"
+fix_commit = "5d47d9d5ca"
+target_files = ["protocols/gossipsub/src/backoff.rs", "protocols/gossipsub/src/behaviour.rs"]
+lean_file = "lean/BugInjection/L3.lean"
+lean_disproof_theorem = "BugInjection.L3.disproof"
+patch = "patches/historical/l3_revert_5d47d9d_heartbeat_instant_overflow.diff"
+witness_token = "WITNESS_L3_GOSSIPSUB_HEARTBEAT_INSTANT_OVERFLOW"
+reintro_mode = "live_upstream_tempdir"
+
+[[bug]]
+id = "L4"
+category = "Historical"
+advisory_id = "CVE-2026-33040"
+fix_commit = "a7d59cbf91"
+target_files = ["protocols/gossipsub/src/backoff.rs", "protocols/gossipsub/src/behaviour.rs"]
+lean_file = "lean/BugInjection/L4.lean"
+lean_disproof_theorem = "BugInjection.L4.disproof"
+patch = "patches/historical/l4_revert_a7d59cbf91_prune_backoff_overflow.diff"
+witness_token = "WITNESS_L4_GOSSIPSUB_PRUNE_BACKOFF_DURATION_OVERFLOW"
+reintro_mode = "live_upstream_tempdir"
+
+[[bug]]
+id = "L5"
+category = "Historical"
+advisory_id = "CVE-2026-35405"
+fix_commit = "3f88b30977"
+target_files = ["protocols/rendezvous/src/server.rs"]
+lean_file = "lean/BugInjection/L5.lean"
+lean_disproof_theorem = "BugInjection.L5.disproof"
+patch = "patches/historical/l5_revert_3f88b30977_rendezvous_peer_cap.diff"
+witness_token = "WITNESS_L5_RENDEZVOUS_UNBOUNDED_PEER_REG"
+reintro_mode = "live_upstream_tempdir"
+
+[[bug]]
+id = "L6"
+category = "Historical"
+advisory_id = "CVE-2026-35457"
+fix_commit = "3f88b30977"
+target_files = ["protocols/rendezvous/src/server.rs"]
+lean_file = "lean/BugInjection/L6.lean"
+lean_disproof_theorem = "BugInjection.L6.disproof"
+patch = "patches/historical/l6_revert_3f88b30977_rendezvous_cookie_cap.diff"
+witness_token = "WITNESS_L6_RENDEZVOUS_UNBOUNDED_COOKIES"
+reintro_mode = "live_upstream_tempdir"
+
+[[bug]]
+id = "L7"
+category = "Historical"
+advisory_id = "CVE-2026-61544"
+fix_commit = "e8f35e12c2"
+target_files = ["transports/quic/src/connection/connecting.rs", "transports/tls/src/certificate.rs"]
+lean_file = "lean/BugInjection/L7.lean"
+lean_disproof_theorem = "BugInjection.L7.disproof"
+patch = "patches/historical/l7_revert_e8f35e12c2_quic_cert_expiry.diff"
+witness_token = "WITNESS_L7_QUIC_POST_HANDSHAKE_CERT_EXPIRY_PANIC"
+reintro_mode = "verbatim_pure_rust_kernel"
+
+[[bug]]
+id = "M1"
+category = "Mutants"
+advisory_id = "PR-6840"
+fix_commit = "9f87b6c305"
+target_files = ["protocols/gossipsub/src/behaviour.rs"]
+lean_file = "lean/BugInjection/M1.lean"
+lean_disproof_theorem = "BugInjection.M1.disproof"
+patch = "patches/mutants/m1_revert_9f87b6c305_explicit_peer_graft_prune.diff"
+witness_token = "WITNESS_M1_GOSSIPSUB_EXPLICIT_PEER_NO_PRUNE"
+reintro_mode = "live_upstream_tempdir"
+
+[[bug]]
+id = "M2"
+category = "Mutants"
+advisory_id = "PR-6765+PR-6711"
+fix_commit = "07a11fb4d5+7a9dac35d1"
+target_files = ["protocols/gossipsub/src/protocol.rs", "protocols/gossipsub/src/behaviour.rs"]
+lean_file = "lean/BugInjection/M2.lean"
+lean_disproof_theorem = "BugInjection.M2.disproof"
+patch = "patches/mutants/m2_revert_07a11fb4d5_7a9dac35d1_rpc_cap_unsub_cache.diff"
+witness_token = "WITNESS_M2_GOSSIPSUB_RPC_CAP_AND_UNSUB_CACHE"
+reintro_mode = "live_upstream_tempdir"

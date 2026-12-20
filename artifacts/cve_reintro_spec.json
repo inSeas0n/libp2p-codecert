@@ -1,0 +1,211 @@
+{
+  "schema_version": "libp2p-codecert-cve-reintro-spec-v1",
+  "upstream_repo": "https://github.com/libp2p/rust-libp2p",
+  "upstream_commit": "7d4a2f52f199c4d4d4b7f75a5e08d85a61aac2a4",
+  "patch_cwd": "third_party/rust-libp2p",
+  "verifier_cwd": "harness",
+  "copy_ignore": [
+    ".agents",
+    ".claude",
+    ".github",
+    ".lake",
+    ".pytest_cache",
+    ".ruff_cache",
+    "assets",
+    "docs",
+    "neg",
+    "target"
+  ],
+  "bugs": [
+    {
+      "id": "L1",
+      "category": "Historical",
+      "advisory_id": "GHSA-vrx6-jcp8-vm7m",
+      "fix_commit": "6c5a10b410",
+      "mode": "patch_must_fail",
+      "patch": "patches/historical/l1_revert_6c5a10b410_prune_unknown_topic.diff",
+      "patch_sha256": "9d2761054d47efa02f74180a33120617ac89a2e553b736cb4538ec07c33d7745",
+      "cargo_cmd": [
+        "cargo",
+        "test",
+        "--offline",
+        "--test",
+        "bug_injection_witnesses",
+        "test_witness_l1_gossipsub_prune_unknown_topic_backoff",
+        "--",
+        "--exact"
+      ],
+      "lean_disproof_theorem": "BugInjection.L1.disproof",
+      "expected_witness_token": "WITNESS_L1_GOSSIPSUB_PRUNE_UNKNOWN_TOPIC_BACKOFF"
+    },
+    {
+      "id": "L2",
+      "category": "Historical",
+      "advisory_id": "CVE-2026-95859",
+      "fix_commit": "7cacf1397e",
+      "mode": "patch_must_fail",
+      "patch": "patches/historical/l2_revert_7cacf1397e_graft_unsubscribed.diff",
+      "patch_sha256": "c3f661dc16d08869a77fa49056a65fe860236ab08d49b164c146fa32af2412cd",
+      "cargo_cmd": [
+        "cargo",
+        "test",
+        "--offline",
+        "--test",
+        "bug_injection_witnesses",
+        "test_witness_l2_gossipsub_graft_unsubscribed",
+        "--",
+        "--exact"
+      ],
+      "lean_disproof_theorem": "BugInjection.L2.disproof",
+      "expected_witness_token": "WITNESS_L2_GOSSIPSUB_GRAFT_UNSUBSCRIBED"
+    },
+    {
+      "id": "L3",
+      "category": "Historical",
+      "advisory_id": "CVE-2026-34219",
+      "fix_commit": "5d47d9d5ca",
+      "mode": "patch_must_fail",
+      "patch": "patches/historical/l3_revert_5d47d9d_heartbeat_instant_overflow.diff",
+      "patch_sha256": "fe2bdf479fc04b387f86f9f96a3d5302b4896cd9793708c4335e0c375896ff85",
+      "cargo_cmd": [
+        "cargo",
+        "test",
+        "--offline",
+        "--test",
+        "bug_injection_witnesses",
+        "test_witness_l3_gossipsub_heartbeat_instant_overflow",
+        "--",
+        "--exact"
+      ],
+      "lean_disproof_theorem": "BugInjection.L3.disproof",
+      "expected_witness_token": "WITNESS_L3_GOSSIPSUB_HEARTBEAT_INSTANT_OVERFLOW"
+    },
+    {
+      "id": "L4",
+      "category": "Historical",
+      "advisory_id": "CVE-2026-33040",
+      "fix_commit": "a7d59cbf91",
+      "mode": "patch_must_fail",
+      "patch": "patches/historical/l4_revert_a7d59cbf91_prune_backoff_overflow.diff",
+      "patch_sha256": "600f32a4671a1bba482a5a3a1ad5ed4205d8a77f37eba658dcd3fa5afea144d4",
+      "cargo_cmd": [
+        "cargo",
+        "test",
+        "--offline",
+        "--test",
+        "bug_injection_witnesses",
+        "test_witness_l4_gossipsub_prune_backoff_duration_overflow",
+        "--",
+        "--exact"
+      ],
+      "lean_disproof_theorem": "BugInjection.L4.disproof",
+      "expected_witness_token": "WITNESS_L4_GOSSIPSUB_PRUNE_BACKOFF_DURATION_OVERFLOW"
+    },
+    {
+      "id": "L5",
+      "category": "Historical",
+      "advisory_id": "CVE-2026-35405",
+      "fix_commit": "3f88b30977",
+      "mode": "patch_must_fail",
+      "patch": "patches/historical/l5_revert_3f88b30977_rendezvous_peer_cap.diff",
+      "patch_sha256": "8f5971a8b2a614c62ec31a1920465718fafc41772a8dee2f7acf85dff79e6159",
+      "cargo_cmd": [
+        "cargo",
+        "test",
+        "--offline",
+        "--test",
+        "bug_injection_witnesses",
+        "test_witness_l5_rendezvous_unbounded_peer_reg",
+        "--",
+        "--exact"
+      ],
+      "lean_disproof_theorem": "BugInjection.L5.disproof",
+      "expected_witness_token": "WITNESS_L5_RENDEZVOUS_UNBOUNDED_PEER_REG"
+    },
+    {
+      "id": "L6",
+      "category": "Historical",
+      "advisory_id": "CVE-2026-35457",
+      "fix_commit": "3f88b30977",
+      "mode": "patch_must_fail",
+      "patch": "patches/historical/l6_revert_3f88b30977_rendezvous_cookie_cap.diff",
+      "patch_sha256": "4fc2900cfccf560f1c9607780d18b5e4c2633521d51ef55c8f14fc8b583bc39b",
+      "cargo_cmd": [
+        "cargo",
+        "test",
+        "--offline",
+        "--test",
+        "bug_injection_witnesses",
+        "test_witness_l6_rendezvous_unbounded_cookies",
+        "--",
+        "--exact"
+      ],
+      "lean_disproof_theorem": "BugInjection.L6.disproof",
+      "expected_witness_token": "WITNESS_L6_RENDEZVOUS_UNBOUNDED_COOKIES"
+    },
+    {
+      "id": "L7",
+      "category": "Historical",
+      "advisory_id": "CVE-2026-61544",
+      "fix_commit": "e8f35e12c2",
+      "mode": "patch_must_fail",
+      "patch": "patches/historical/l7_revert_e8f35e12c2_quic_cert_expiry.diff",
+      "patch_sha256": "9eca41d39b6f0b4810fe3a91ea4ecb835eaf80a21220578253ce262d29f16d2d",
+      "cargo_cmd": [
+        "cargo",
+        "test",
+        "--offline",
+        "--test",
+        "bug_injection_witnesses",
+        "test_witness_l7_quic_post_handshake_cert_expiry_panic",
+        "--",
+        "--exact"
+      ],
+      "lean_disproof_theorem": "BugInjection.L7.disproof",
+      "expected_witness_token": "WITNESS_L7_QUIC_POST_HANDSHAKE_CERT_EXPIRY_PANIC",
+      "patch_cwd": "."
+    },
+    {
+      "id": "M1",
+      "category": "Mutants",
+      "advisory_id": "PR-6840",
+      "fix_commit": "9f87b6c305",
+      "mode": "patch_must_fail",
+      "patch": "patches/mutants/m1_revert_9f87b6c305_explicit_peer_graft_prune.diff",
+      "patch_sha256": "0875080a24a09f90cbf93dfe96583951c29b730a133c889911497289d6634644",
+      "cargo_cmd": [
+        "cargo",
+        "test",
+        "--offline",
+        "--test",
+        "bug_injection_witnesses",
+        "test_witness_m1_gossipsub_explicit_peer_no_prune",
+        "--",
+        "--exact"
+      ],
+      "lean_disproof_theorem": "BugInjection.M1.disproof",
+      "expected_witness_token": "WITNESS_M1_GOSSIPSUB_EXPLICIT_PEER_NO_PRUNE"
+    },
+    {
+      "id": "M2",
+      "category": "Mutants",
+      "advisory_id": "PR-6765+PR-6711",
+      "fix_commit": "07a11fb4d5+7a9dac35d1",
+      "mode": "patch_must_fail",
+      "patch": "patches/mutants/m2_revert_07a11fb4d5_7a9dac35d1_rpc_cap_unsub_cache.diff",
+      "patch_sha256": "fc066e27f4f99ef8103f05b461726636853858ec15ecf231d5c938b9e73da629",
+      "cargo_cmd": [
+        "cargo",
+        "test",
+        "--offline",
+        "--test",
+        "bug_injection_witnesses",
+        "test_witness_m2_gossipsub_rpc_cap_and_unsub_cache",
+        "--",
+        "--exact"
+      ],
+      "lean_disproof_theorem": "BugInjection.M2.disproof",
+      "expected_witness_token": "WITNESS_M2_GOSSIPSUB_RPC_CAP_AND_UNSUB_CACHE"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 412" width="900" height="412" role="img" aria-label="Libp2pCodeCert v1.0.0: Real-Code Formal Verification and BugInjection Suite for libp2p/rust-libp2p">
+  <defs>
+    <linearGradient id="accentBarDark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8AB4F8"/>
+      <stop offset="33%" stop-color="#81C995"/>
+      <stop offset="66%" stop-color="#FDD663"/>
+      <stop offset="100%" stop-color="#F28B82"/>
+    </linearGradient>
+    <linearGradient id="cardBgDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#161B22"/>
+      <stop offset="100%" stop-color="#0D1117"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="884" height="396" rx="18" fill="url(#cardBgDark)" stroke="#30363D" stroke-width="1.5"/>
+  <rect x="28" y="24" width="844" height="4" rx="2" fill="url(#accentBarDark)"/>
+  <text x="36" y="72" font-family="Google Sans, Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="700" fill="#F0F6FC">Libp2pCodeCert v1.0.0</text>
+  <rect x="654" y="42" width="210" height="32" rx="16" fill="#1F2937" stroke="#8AB4F8" stroke-width="1"/>
+  <text x="759" y="63" text-anchor="middle" font-family="Google Sans, Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#8AB4F8">Pure-Init Lean 4.37.0 · 0 Choice</text>
+  <text x="36" y="106" font-family="Google Sans, Inter, Segoe UI, sans-serif" font-size="16" fill="#E6EDF3">Real-Code Formal Verification &amp; 9/9 BugInjection Disproof Suite for libp2p/rust-libp2p (master@7d4a2f52)</text>
+  <text x="36" y="130" font-family="Google Sans, Inter, Segoe UI, sans-serif" font-size="14" fill="#C2C9D6">Gossipsub v0.51.0 · Rendezvous v0.19.0 · QUIC v0.15.0 / TLS v0.8.0 · 0 unsafe · 0 aws-lc-sys · 0 B GPU</text>
+
+  <rect x="36" y="152" width="404" height="104" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="56" y="182" font-family="Google Sans, Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#8AB4F8">MACHINE-CHECKED LEAN 4.37.0 + PALOMAR</text>
+  <text x="56" y="216" font-family="Google Sans, Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#F0F6FC">85 Theorems · 5/5 Kernels</text>
+  <text x="56" y="242" font-family="Google Sans, Inter, Segoe UI, sans-serif" font-size="14" fill="#C2C9D6">56 Challenge pins · 0 Classical.choice · 12/12 neg fail</text>
+
+  <rect x="460" y="152" width="404" height="104" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="480" y="182" font-family="Google Sans, Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#81C995">BUGINJECTION &amp; LIVE CVE-REINTRO</text>
+  <text x="480" y="216" font-family="Google Sans, Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#F0F6FC">9/9 PASS_BUG_CAUGHT</text>
+  <text x="480" y="242" font-family="Google Sans, Inter, Segoe UI, sans-serif" font-size="14" fill="#C2C9D6">7 2026 HIGH GHSAs (L1-L7) + 2 fixes (M1-M2) · r = 1.00</text>
+
+  <rect x="36" y="274" width="404" height="104" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="56" y="304" font-family="Google Sans, Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#D2A8FF">RUST-VS-LEAN DIFFERENTIAL PARITY</text>
+  <text x="56" y="338" font-family="Google Sans, Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#F0F6FC">105,000 / 105,000 Exact</text>
+  <text x="56" y="364" font-family="Google Sans, Inter, Segoe UI, sans-serif" font-size="14" fill="#C2C9D6">0 mismatches · #![forbid(unsafe_code)] · offline cargo</text>
+
+  <rect x="460" y="274" width="404" height="104" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="480" y="304" font-family="Google Sans, Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#FDD663">ANTI-GOODHART DUAL TCB (VENDOR EXCL.)</text>
+  <text x="480" y="338" font-family="Google Sans, Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#F0F6FC">1.22% Tier-1 · 0 Unpatched</text>
+  <text x="480" y="364" font-family="Google Sans, Inter, Segoe UI, sans-serif" font-size="14" fill="#C2C9D6">58 / 4,738 project LOC · 4.12% incl. L7 kernel / Lean</text>
+</svg>

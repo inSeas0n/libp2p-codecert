@@ -1,0 +1,11 @@
+--- a/protocols/rendezvous/src/server.rs
++++ b/protocols/rendezvous/src/server.rs
+@@ -402,7 +402,7 @@
+         Self {
+             registrations_for_peer: Default::default(),
+             registrations: Default::default(),
+-            cookies: LruCache::new(config.max_cookies),
++            cookies: LruCache::new_unbounded(),
+             config,
+             next_expiry: FuturesUnordered::from_iter(vec![
+                 futures::future::pending::<Result<RegistrationId, Aborted>>().boxed(),

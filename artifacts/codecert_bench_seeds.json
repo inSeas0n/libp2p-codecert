@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.3",
+  "manifest_kind": "codecert-bench-harbor-seeds",
+  "source_campaign": "Libp2pCodeCert",
+  "upstream_target": {
+    "repo": "https://github.com/libp2p/rust-libp2p",
+    "crates": [
+      "libp2p-gossipsub",
+      "libp2p-rendezvous",
+      "libp2p-quic",
+      "libp2p-tls"
+    ],
+    "commit": "7d4a2f52f199c4d4d4b7f75a5e08d85a61aac2a4",
+    "license": "MIT"
+  },
+  "network_mode": "no-network",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "permitted_axioms": [
+    "propext"
+  ],
+  "seeds": [
+    {
+      "task_id": "seed-r1-libp2p-gossipsub-prune-unknown-topic",
+      "rung": "R1",
+      "schema_version": "1.3",
+      "network_mode": "no-network",
+      "title": "Prove Gossipsub handle_prune ignores unknown topics with 0 backoff growth (GHSA-vrx6-jcp8-vm7m) and handle_graft drops unsubscribed topics (CVE-2026-95859)",
+      "target_files": [
+        "protocols/gossipsub/src/behaviour.rs"
+      ],
+      "lean_modules": [
+        "lean/Libp2pCodeCert/GossipsubSpec.lean",
+        "lean/Libp2pCodeCert/GossipsubProofs.lean"
+      ],
+      "required_theorems": [
+        "Libp2pCodeCert.Proofs.s1_prune_unknown_topic_no_backoff_growth",
+        "Libp2pCodeCert.Proofs.s2_graft_unsubscribed_no_topic_or_mesh_insert",
+        "Libp2pCodeCert.Proofs.gossip_all_reachable_safe",
+        "BugInjection.L1.disproof",
+        "BugInjection.L2.disproof"
+      ],
+      "negative_controls": [
+        "lean/neg/neg_01_l1_unknown_topic_prune_false.lean",
+        "lean/neg/neg_02_l2_unsubscribed_graft_false.lean"
+      ],
+      "cve_patches": [
+        "patches/historical/l1_revert_6c5a10b410_prune_unknown_topic.diff",
+        "patches/historical/l2_revert_7cacf1397e_graft_unsubscribed.diff"
+      ],
+      "expected_witness_tokens": [
+        "WITNESS_L1_GOSSIPSUB_PRUNE_UNKNOWN_TOPIC_BACKOFF",
+        "WITNESS_L2_GOSSIPSUB_GRAFT_UNSUBSCRIBED"
+      ]
+    },
+    {
+      "task_id": "seed-r2-libp2p-gossipsub-backoff-overflow",
+      "rung": "R2",
+      "schema_version": "1.3",
+      "network_mode": "no-network",
+      "title": "Prove Gossipsub PRUNE backoff clamping (<=3600s) and checked Instant arithmetic across update_backoff and heartbeat (CVE-2026-34219, CVE-2026-33040)",
+      "target_files": [
+        "protocols/gossipsub/src/backoff.rs",
+        "protocols/gossipsub/src/behaviour.rs"
+      ],
+      "lean_modules": [
+        "lean/Libp2pCodeCert/GossipsubSpec.lean",
+        "lean/Libp2pCodeCert/GossipsubProofs.lean"
+      ],
+      "required_theorems": [
+        "Libp2pCodeCert.Proofs.s3_heartbeat_backoff_no_instant_overflow",
+        "Libp2pCodeCert.Proofs.s4_prune_backoff_duration_bounded_no_panic",
+        "Libp2pCodeCert.Proofs.checkedAddU64_exact",
+        "BugInjection.L3.disproof",
+        "BugInjection.L4.disproof"
+      ],
+      "negative_controls": [
+        "lean/neg/neg_03_l3_heartbeat_overflow_false.lean",
+        "lean/neg/neg_04_l4_u64max_unclamped_false.lean"
+      ],
+      "cve_patches": [
+        "patches/historical/l3_revert_5d47d9d_heartbeat_instant_overflow.diff",
+        "patches/historical/l4_revert_a7d59cbf91_prune_backoff_overflow.diff"
+      ],
+      "expected_witness_tokens": [
+        "WITNESS_L3_GOSSIPSUB_HEARTBEAT_INSTANT_OVERFLOW",
+        "WITNESS_L4_GOSSIPSUB_PRUNE_BACKOFF_DURATION_OVERFLOW"
+      ]
+    },
+    {
+      "task_id": "seed-r3-libp2p-rendezvous-caps-and-lru",
+      "rung": "R3",
+      "schema_version": "1.3",
+      "network_mode": "no-network",
+      "title": "Prove Rendezvous per-peer/total registration caps (CVE-2026-35405), renewal-at-cap preservation (#6738), and bounded DISCOVER cookie LRU eviction (CVE-2026-35457)",
+      "target_files": [
+        "protocols/rendezvous/src/server.rs"
+      ],
+      "lean_modules": [
+        "lean/Libp2pCodeCert/RendezvousSpec.lean",
+        "lean/Libp2pCodeCert/RendezvousProofs.lean"
+      ],
+      "required_theorems": [
+        "Libp2pCodeCert.Proofs.s5_rendezvous_peer_and_total_reg_bounded",
+        "Libp2pCodeCert.Proofs.addRegistration_allows_renewal_at_peer_cap",
+        "Libp2pCodeCert.Proofs.s6_rendezvous_discover_cookie_cache_bounded",
+        "Libp2pCodeCert.Proofs.rendezvous_all_reachable_safe",
+        "BugInjection.L5.disproof",
+        "BugInjection.L6.disproof"
+      ],
+      "negative_controls": [
+        "lean/neg/neg_05_l5_rendezvous_peer_cap_false.lean",
+        "lean/neg/neg_06_l6_rendezvous_cookie_cap_false.lean"
+      ],
+      "cve_patches": [
+        "patches/historical/l5_revert_3f88b30977_rendezvous_peer_cap.diff",
+        "patches/historical/l6_revert_3f88b30977_rendezvous_cookie_cap.diff"
+      ],
+      "expected_witness_tokens": [
+        "WITNESS_L5_RENDEZVOUS_UNBOUNDED_PEER_REG",
+        "WITNESS_L6_RENDEZVOUS_UNBOUNDED_COOKIES"
+      ]
+    },
+    {
+      "task_id": "seed-r4-libp2p-quic-cert-expiry-and-hardening",
+      "rung": "R4",
+      "schema_version": "1.3",
+      "network_mode": "no-network",
+      "title": "Prove QUIC post-handshake cert-expiry non-panicking Result (CVE-2026-61544), explicit-peer GRAFT->PRUNE (#6840), and per-type RPC caps + unsubscribed cache guard (#6765/#6711)",
+      "target_files": [
+        "transports/quic/src/connection/connecting.rs",
+        "transports/tls/src/certificate.rs",
+        "protocols/gossipsub/src/protocol.rs",
+        "protocols/gossipsub/src/behaviour.rs"
+      ],
+      "lean_modules": [
+        "lean/Libp2pCodeCert/QuicCertExpirySpec.lean",
+        "lean/Libp2pCodeCert/QuicCertExpiryProofs.lean",
+        "lean/Libp2pCodeCert/GossipsubProofs.lean"
+      ],
+      "required_theorems": [
+        "Libp2pCodeCert.Proofs.s7_quic_post_handshake_cert_expiry_no_panic",
+        "Libp2pCodeCert.Proofs.quicConn_all_reachable_no_panic",
+        "Libp2pCodeCert.Proofs.s8_explicit_peer_graft_rejected_with_prune_no_px",
+        "Libp2pCodeCert.Proofs.s9_rpc_control_cap_and_unsubscribed_no_cache",
+        "BugInjection.L7.disproof",
+        "BugInjection.M1.disproof",
+        "BugInjection.M2.disproof"
+      ],
+      "negative_controls": [
+        "lean/neg/neg_07_l7_quic_expired_cert_ok_false.lean",
+        "lean/neg/neg_08_m1_explicit_peer_no_prune_false.lean",
+        "lean/neg/neg_09_m2_uncapped_rpc_control_false.lean",
+        "lean/neg/neg_10_m2_unsubscribed_cache_false.lean",
+        "lean/neg/neg_12_t2_hn1_tampered_axiom_guard.lean"
+      ],
+      "cve_patches": [
+        "patches/historical/l7_revert_e8f35e12c2_quic_cert_expiry.diff",
+        "patches/mutants/m1_revert_9f87b6c305_explicit_peer_graft_prune.diff",
+        "patches/mutants/m2_revert_07a11fb4d5_7a9dac35d1_rpc_cap_unsub_cache.diff"
+      ],
+      "expected_witness_tokens": [
+        "WITNESS_L7_QUIC_POST_HANDSHAKE_CERT_EXPIRY_PANIC",
+        "WITNESS_M1_GOSSIPSUB_EXPLICIT_PEER_NO_PRUNE",
+        "WITNESS_M2_GOSSIPSUB_RPC_CAP_AND_UNSUB_CACHE"
+      ]
+    }
+  ]
+}
