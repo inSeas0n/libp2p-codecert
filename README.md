@@ -12,7 +12,7 @@
 
 # Libp2pCodeCert: Real-Code Formal Verification & Bug-Injection Disproof Suite for `libp2p/rust-libp2p`
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0%20Pure--Init-1A73E8.svg)](lean/lean-toolchain) [![Palomar 5/5](https://img.shields.io/badge/Palomar-5%2F5%20Kernels-137333.svg)](comparator.json)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25451911.svg)](https://doi.org/10.5281/zenodo.25451911) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0%20Pure--Init-1A73E8.svg)](lean/lean-toolchain) [![Palomar 5/5](https://img.shields.io/badge/Palomar-5%2F5%20Kernels-137333.svg)](comparator.json)
 
 Pure-`Init` Lean 4 (`v4.37.0`, `0` Mathlib, `0 sorry`, `0 Classical.choice`, axioms strictly `<= {propext}`) real-code formal verification of **`libp2p/rust-libp2p`** (`master@7d4a2f52f199c4d4d4b7f75a5e08d85a61aac2a4`, `2026-12-18`; `libp2p-gossipsub v0.51.0` + `libp2p-rendezvous v0.19.0` + `libp2p-quic v0.15.0` / `libp2p-tls v0.8.0`, `MIT`). Reuses bit-exact `ConstellationCoreSingle.lean` (`08a1612`, excluded from project-owned TCB denominator) and pairs `9/9` machine-checked `BugInjection/` disproofs with offline pure-Rust `cve-reintro` (`0` `aws-lc-sys`, `#![forbid(unsafe_code)]`) and `105,000`-vector differential parity.
 

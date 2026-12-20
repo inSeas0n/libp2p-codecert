@@ -36,5 +36,6 @@
     "bug injection",
     "Palomar"
   ],
-  "description": "Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 Classical.choice, axioms <= {propext}) real-code formal verification and BugInjection disproof suite for libp2p/rust-libp2p (master@7d4a2f52f199c4d4d4b7f75a5e08d85a61aac2a4). Independent research by Jordan D. Endres with AI assistance from Gemini 4 Neon (XHigh); not affiliated with, endorsed by, sponsored by, or officially connected to Protocol Labs, the rust-libp2p maintainers, Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio."
+  "description": "Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 Classical.choice, axioms <= {propext}) real-code formal verification and BugInjection disproof suite for libp2p/rust-libp2p (master@7d4a2f52f199c4d4d4b7f75a5e08d85a61aac2a4). Independent research by Jordan D. Endres with AI assistance from Gemini 4 Neon (XHigh); not affiliated with, endorsed by, sponsored by, or officially connected to Protocol Labs, the rust-libp2p maintainers, Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.",
+  "identifier": "https://doi.org/10.5281/zenodo.25451911"
 }

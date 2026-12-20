@@ -5,6 +5,14 @@ version: "1.0.0"
 date-released: "2026-12-20"
 license: "MIT"
 url: "https://jordanendres.com"
+doi: "10.5281/zenodo.25451911"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25451911"
+    description: "Zenodo Version DOI (v1.0.0)"
+  - type: doi
+    value: "10.5281/zenodo.25451910"
+    description: "Zenodo Concept DOI (all versions)"
 repository-code: "https://github.com/inSeas0n/libp2p-codecert"
 authors:
   - family-names: "Endres"
